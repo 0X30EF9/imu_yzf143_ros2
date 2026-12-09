@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ros:humble-ros-base
+    env:
+      ROS_LOCALHOST_ONLY: "1"
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,6 +32,7 @@ jobs:
             ros-humble-launch \
             ros-humble-launch-ros \
             ros-humble-rclpy \
+            ros-humble-rmw-cyclonedds-cpp \
             ros-humble-tf2
 
       - name: Build and test with colcon
