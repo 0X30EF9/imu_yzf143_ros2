@@ -113,3 +113,21 @@ lsof /dev/ttyUSB0
 ```
 
 端口存在但持续收不到有效帧时，检查波特率和设备协议。若设备正常出帧间隔超过 `data_timeout_ms`，应调大该参数或设为 `0`，以匹配设备行为。
+
+## 可选 Docker 开发环境（`ros2-dev-workflow`）
+
+镜像已预编译好 `tylerjw/serial`（`/opt/serial_ws`）及全套 ROS 2 Humble 编译测试依赖，无需手动拉取 `serial` 即可一键编译并运行全部测试（不影响宿主机原生用法）：
+
+```bash
+# Linux / macOS / WSL2（启动自动 colcon build；透传串口可指定 IMU_DEVICE=/dev/ttyUSB0）
+./scripts/run_dev.sh
+IMU_DEVICE=/dev/ttyUSB0 ./scripts/run_dev.sh
+./scripts/run_dev.sh bash -lc 'colcon build && ROS_LOCALHOST_ONLY=1 colcon test --packages-select imu_yzf143_ros2 && colcon test-result --verbose'
+```
+
+```powershell
+# Windows (PowerShell + Docker Desktop)
+.\scripts\run_dev.ps1
+```
+
+也支持在 VS Code 中直接 **Reopen in Container**（`.devcontainer/devcontainer.json`）。

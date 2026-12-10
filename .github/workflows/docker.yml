@@ -1,0 +1,26 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    paths: ["docker/**", ".devcontainer/**", ".dockerignore", "CMakeLists.txt", "package.xml", ".github/workflows/docker.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["docker/**", ".devcontainer/**", ".dockerignore", "CMakeLists.txt", "package.xml", ".github/workflows/docker.yml"]
+  workflow_dispatch:
+
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell scripts
+        run: |
+          bash -n docker/entrypoint.sh
+          bash -n scripts/run_dev.sh
+      - name: Build and test inside Docker
+        run: |
+          docker build --build-arg USER_ID=$(id -u) --build-arg GROUP_ID=$(id -g) -t imu-yzf143-ros2:ci -f docker/Dockerfile .
+          docker run --rm -e ROS_LOCALHOST_ONLY=1 \
+            -v "$PWD:/workspaces/ros2_ws/src/imu_yzf143_ros2" -w /workspaces/ros2_ws imu-yzf143-ros2:ci \
+            bash -lc 'colcon build --packages-select imu_yzf143_ros2 && colcon test --packages-select imu_yzf143_ros2 --event-handlers console_direct+ && colcon test-result --verbose'

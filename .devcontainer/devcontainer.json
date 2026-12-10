@@ -1,0 +1,16 @@
+{
+  "name": "IMU ZYF143 ROS 2 Driver (Humble)",
+  "build": {
+    "dockerfile": "../docker/Dockerfile",
+    "context": "..",
+    "args": { "USER_ID": "1000", "GROUP_ID": "1000" }
+  },
+  "workspaceFolder": "/workspaces/ros2_ws",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/ros2_ws/src/imu_yzf143_ros2,type=bind",
+  "remoteUser": "rosuser",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-iot.vscode-ros", "ms-vscode.cpptools", "ms-python.python"]
+    }
+  }
+}
